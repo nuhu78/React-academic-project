@@ -1,4 +1,4 @@
-function DashboardHeader() {
+function DashboardHeader({ favoriteCount }) {
   return (
     <header className="dashboard-header">
       <h1>Student Dashboard</h1>
@@ -9,6 +9,8 @@ function DashboardHeader() {
         <a href="#">Students</a>
         <a href="#">Settings</a>
       </nav>
+
+      <h3>Total Favorites: {favoriteCount}</h3>
     </header>
   );
 }
