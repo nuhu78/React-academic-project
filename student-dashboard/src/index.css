@@ -111,3 +111,62 @@ body {
   text-align: center;
   font-size: 20px;
 }
+.app.light {
+  background: #f9fafb;
+  color: #111827;
+}
+
+.app.dark {
+  background: #111827;
+  color: #f9fafb;
+  min-height: 100vh;
+}
+
+.app.dark .student-card,
+.app.dark .add-student-form {
+  background: #1f2937;
+  color: white;
+  border-color: #374151;
+}
+
+.theme-btn,
+.remove-btn,
+.add-student-form button {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.remove-btn {
+  background: #ef4444;
+  color: white;
+  margin-left: 8px;
+}
+
+.add-student-form {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+}
+
+.add-student-form input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.add-student-form small {
+  color: #ef4444;
+}
+
+.success {
+  color: #16a34a;
+  font-weight: bold;
+}

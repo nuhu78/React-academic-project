@@ -1,4 +1,11 @@
-function DashboardHeader({ favoriteCount }) {
+import { useContext } from "react";
+import { ThemeContext } from "../context/ThemeContext";
+import { StudentContext } from "../context/StudentContext";
+
+function DashboardHeader() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+  const { favorites } = useContext(StudentContext);
+
   return (
     <header className="dashboard-header">
       <h1>Student Dashboard</h1>
@@ -10,7 +17,11 @@ function DashboardHeader({ favoriteCount }) {
         <a href="#">Settings</a>
       </nav>
 
-      <h3>Total Favorites: {favoriteCount}</h3>
+      <h3>Total Favorites: {favorites.length}</h3>
+
+      <button onClick={toggleTheme} className="theme-btn">
+        Switch to {theme === "light" ? "Dark" : "Light"} Mode
+      </button>
     </header>
   );
 }

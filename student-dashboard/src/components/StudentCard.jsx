@@ -1,15 +1,13 @@
-import { useState } from "react";
+import { useContext } from "react";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StateBadge";
+import { StudentContext } from "../context/StudentContext";
 
-function StudentCard({ name, id, avatar, gpa, major, courses, onFavoriteChange }) {
-  const [isFavorite, setIsFavorite] = useState(false);
+function StudentCard({ name, id, avatar, gpa, major, courses }) {
+  const { favorites, toggleFavorite, removeStudent } =
+    useContext(StudentContext);
 
-  const handleFavorite = () => {
-    const newValue = !isFavorite;
-    setIsFavorite(newValue);
-    onFavoriteChange(newValue);
-  };
+  const isFavorite = favorites.includes(id);
 
   return (
     <div className="student-card">
@@ -31,9 +29,13 @@ function StudentCard({ name, id, avatar, gpa, major, courses, onFavoriteChange }
 
       <button
         className={isFavorite ? "favorite active" : "favorite"}
-        onClick={handleFavorite}
+        onClick={() => toggleFavorite(id)}
       >
         {isFavorite ? "★ Favorite" : "☆ Add Favorite"}
+      </button>
+
+      <button className="remove-btn" onClick={() => removeStudent(id)}>
+        Remove Student
       </button>
     </div>
   );

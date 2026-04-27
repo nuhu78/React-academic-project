@@ -1,5 +1,9 @@
+import { useContext } from "react";
+import { StudentContext } from "../context/StudentContext";
 
-function SortControls({ sortBy, setSortBy }) {
+function SortControls() {
+  const { sortBy, setSortBy } = useContext(StudentContext);
+
   return (
     <div className="sort-controls">
       <button onClick={() => setSortBy("default")}>Default</button>

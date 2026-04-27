@@ -1,5 +1,9 @@
+import { useContext } from "react";
+import { StudentContext } from "../context/StudentContext";
 
-function SearchBar({ searchQuery, setSearchQuery }) {
+function SearchBar() {
+  const { searchQuery, setSearchQuery } = useContext(StudentContext);
+
   return (
     <input
       type="text"
